@@ -1,0 +1,16 @@
+{
+  "name": "bugtrack-college-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "College-ready bug reporting and tracking system for local demo and Netlify deployment",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.0.0"
+  }
+}

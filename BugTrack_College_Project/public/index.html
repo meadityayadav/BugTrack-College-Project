@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>BugTrack | Bug Reporting & Tracking</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>BugTrack<small>REPORT · TRACK · RESOLVE</small></span></a>
+      <div class="top-actions">
+        <span id="connection" class="connection"><i></i> Connecting…</span>
+        <button id="logoutBtn" class="btn btn-ghost hidden">Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="loginView" class="login-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> SOFTWARE QUALITY WORKSPACE</div>
+          <h1>Find issues.<br><em>Fix them faster.</em></h1>
+          <p>A simple, centralized workspace to report software bugs, assign them to developers and track every fix.</p>
+          <div class="hero-points">
+            <span>✓ Centralized bug reports</span>
+            <span>✓ Clear ownership and priority</span>
+            <span>✓ Track progress to resolution</span>
+          </div>
+        </div>
+        <div class="login-card">
+          <div class="card-kicker">WELCOME BACK</div>
+          <h2>Sign in to BugTrack</h2>
+          <p class="muted">Use one of the demo accounts to explore the project.</p>
+          <form id="loginForm">
+            <label>Email address<input id="email" type="email" placeholder="you@example.com" required></label>
+            <label>Password<input id="password" type="password" placeholder="Enter password" required></label>
+            <button class="btn btn-primary full" type="submit">Sign in <span>→</span></button>
+            <p id="loginError" class="error-text"></p>
+          </form>
+          <div class="demo-box">
+            <strong>DEMO ACCOUNTS</strong>
+            <button class="demo-account" data-email="user@bugtrack.demo" data-password="User123!"><span>User</span><small>user@bugtrack.demo</small></button>
+            <button class="demo-account" data-email="admin@bugtrack.demo" data-password="Admin123!"><span>Admin</span><small>admin@bugtrack.demo</small></button>
+            <button class="demo-account" data-email="dev@bugtrack.demo" data-password="Dev123!"><span>Developer</span><small>dev@bugtrack.demo</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <div class="welcome-row">
+          <div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1 id="pageTitle">Dashboard</h1><p id="welcomeText" class="muted"></p></div>
+          <div class="welcome-actions"><span id="rolePill" class="role-pill">USER</span><button id="newBugBtn" class="btn btn-primary">＋ Report a bug</button></div>
+        </div>
+        <div id="stats" class="stats-grid"></div>
+        <div class="content-grid">
+          <section class="panel main-panel">
+            <div class="panel-heading"><div><h2 id="listTitle">Bug reports</h2><p class="muted">Review and manage reported issues.</p></div>
+              <div class="filters"><input id="searchInput" class="search" placeholder="Search bugs…"><select id="statusFilter"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Resolved</option></select></div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>ISSUE</th><th>PRIORITY</th><th>STATUS</th><th>ASSIGNEE</th><th>UPDATED</th><th></th></tr></thead><tbody id="bugRows"></tbody></table></div>
+            <div id="emptyState" class="empty-state hidden"><span>◈</span><strong>No bug reports found</strong><p>Try changing the filters or submit a new report.</p></div>
+          </section>
+          <aside class="panel side-panel">
+            <div class="panel-heading"><div><h2>Quick actions</h2><p class="muted">Useful project shortcuts</p></div></div>
+            <button id="quickReport" class="quick-action"><span class="qa-icon purple">＋</span><span><b>Submit a bug</b><small>Create a new issue report</small></span><i>→</i></button>
+            <button id="demoErrorBtn" class="quick-action"><span class="qa-icon orange">⚡</span><span><b>Create demo error</b><small>Test automatic error capture</small></span><i>→</i></button>
+            <div class="tip-box"><span>✦</span><div><b>Project demo tip</b><p>Submit a bug as User, manage it as Admin, then resolve it as Developer.</p></div></div>
+            <div class="legend"><b>STATUS GUIDE</b><span><i class="dot open"></i> Open</span><span><i class="dot progress"></i> In Progress</span><span><i class="dot resolved"></i> Resolved</span></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer><span>BUGTRACK <b>·</b> COLLEGE PROJECT</span><span>Built to report, track and resolve issues.</span></footer>
+  </div>
+
+  <div id="bugModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-card">
+      <div class="modal-head"><div><div class="card-kicker">NEW ISSUE</div><h2>Report a bug</h2></div><button class="icon-btn" data-close="true">×</button></div>
+      <form id="bugForm">
+        <label>Bug title<input id="bugTitle" maxlength="90" placeholder="e.g. Login button is not working" required></label>
+        <label>Description<textarea id="bugDescription" rows="4" placeholder="Describe what happened and what you expected…" required></textarea></label>
+        <div class="form-row"><label>Priority<select id="bugPriority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></label><label>Page / Module<input id="bugModule" placeholder="e.g. Login page"></label></div>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="true">Cancel</button><button type="submit" class="btn btn-primary">Submit report</button></div>
+        <p id="bugFormError" class="error-text"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-card detail-card">
+      <div class="modal-head"><div><div class="card-kicker">ISSUE DETAILS</div><h2 id="detailTitle">Bug details</h2></div><button class="icon-btn" data-close="true">×</button></div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
